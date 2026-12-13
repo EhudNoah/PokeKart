@@ -31,6 +31,9 @@ int main(void)
 
         float deltaTime = GetFrameTime();
 
+        animerSprite(&humain1, deltaTime);
+        animerSprite(&creature1, deltaTime);
+
         BeginDrawing();
 
         ClearBackground(DARKBLUE);

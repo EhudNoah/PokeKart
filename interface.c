@@ -69,3 +69,20 @@ void afficherSprite(Sprite sprite) {
 
 
 }
+
+void animerSprite(Sprite *sprite, float deltaTime) {
+    if (sprite -> nombreImages <= 1 || sprite -> dureeImage <= 0.0f) {
+        return;
+    }
+
+    sprite -> tempsAnimation += deltaTime;
+
+    while (sprite -> tempsAnimation >= sprite -> dureeImage) {
+        sprite -> tempsAnimation -= sprite -> dureeImage;
+        sprite -> ImageActuelle++;
+
+        if (sprite -> ImageActuelle >= sprite -> nombreImages) {
+            sprite -> ImageActuelle = 0;
+        }
+    }
+}
