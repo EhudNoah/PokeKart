@@ -90,3 +90,18 @@ char *combat(Pokemon *pokemon1, Pokemon *pokemon2)
         return pokemon1->nom;
     }
 }
+
+bool estKO(const Pokemon *pokemon)
+{
+    return pokemon->pv <= 0;
+}
+
+const char *nomType(Type type)
+{
+    switch (type) {
+        case FEU:    return "FEU";
+        case EAU:    return "EAU";
+        case PLANTE: return "PLANTE";
+    }
+    return "?";
+}

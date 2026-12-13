@@ -1,16 +1,22 @@
+#include "config.h"
 #include <stdio.h>
 #include "pokemon.h"
-#include "config.h"
+#include "joueur.h"
+#include "partie.h"
 
 int main(void)
 {
-    Pokemon carapuce = creerPokemon("Carapuce", 50, 10, EAU);
+    Joueur j1 = creerJoueur("Jalal");
+    j1.equipe[0] = creerPokemon("Carapuce", 50, 10, EAU);
+    j1.equipe[1] = creerPokemon("Salameche", 60, 15, FEU);
+    j1.equipe[2] = creerPokemon("Bulbizarre", 55, 12, PLANTE);
 
-    Pokemon salameche = creerPokemon("Salameche", 60, 15, FEU);
+    Joueur j2 = creerJoueur("Ehud");
+    j2.equipe[0] = creerPokemon("Tiplouf", 50, 10, EAU);
+    j2.equipe[1] = creerPokemon("Ouisticram", 60, 15, FEU);
+    j2.equipe[2] = creerPokemon("Tortipouss", 55, 12, PLANTE);
 
-    char *gagnant = combat(&carapuce, &salameche);
-
-    printf("Le gagnant est : %s\n", gagnant);
+    jouerPartie(&j1, &j2);
 
     return 0;
 }

@@ -28,4 +28,7 @@ bool attaquer(Pokemon *attaquant, Pokemon *cible);
 
 char *combat(Pokemon *pokemon1, Pokemon *pokemon2);
 
+bool estKO(const Pokemon *pokemon);
+const char *nomType(Type type);
+
 #endif
