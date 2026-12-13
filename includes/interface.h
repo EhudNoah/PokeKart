@@ -1,0 +1,22 @@
+#ifndef INTERFACE_H
+#define INTERFACE_H
+#include "raylib.h"
+
+typedef struct {
+    Texture2D texture;
+    Vector2 position;
+    Vector2 positionInitiale;
+    float Echelle;
+
+    int ImageActuelle;
+    int nombreImages;
+    float tempsAnimation;
+    float dureeImage;
+} Sprite;
+
+void afficherArene(Texture2D arene);
+Sprite chargerSprite(const char *chemin, float centreX, int nombreImages);
+void afficherSprite(Sprite sprite);
+void animerSprite(Sprite *sprite, float deltaTime);
+
+#endif

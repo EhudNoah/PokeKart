@@ -1,8 +1,8 @@
-#include "config.h"
 #include <stdio.h>
 #include "pokemon.h"
 #include "joueur.h"
 #include "partie.h"
+#include "config.h"
 
 int main(void)
 {
