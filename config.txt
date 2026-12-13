@@ -1,0 +1,6 @@
+largeur=1200
+hauteur=700
+titre=PokeKart
+fps=60
+pleinEcran=0
+volume=80
