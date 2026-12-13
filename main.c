@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "pokemon.h"
+#include "config.h"
 
 int main(void)
 {
