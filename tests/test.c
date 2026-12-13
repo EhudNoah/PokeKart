@@ -20,11 +20,17 @@ int main(void)
         return 1;
     }
 
-    Sprite humain1 = chargerSprite("assets/sprites/humain1.png",GetScreenWidth() * 0.25f);
-    Sprite humain2 = chargerSprite("assets/sprites/humain2.png",GetScreenWidth() * 0.75f);  
+    Sprite humain1 = chargerSprite("assets/planches/aventurier/repos.png",GetScreenWidth() * 0.25f, 12);
+    Sprite creature1 = chargerSprite("assets/sprites/creatures/01_dos.png",GetScreenWidth() * 0.75f, 1);  
+
+    float vitesse = 200.0f; // Vitesse de déplacement en pixels par seconde
+
 
     while (!WindowShouldClose())
     {
+
+        float deltaTime = GetFrameTime();
+
         BeginDrawing();
 
         ClearBackground(DARKBLUE);
@@ -32,13 +38,13 @@ int main(void)
         afficherArene(arene);
 
         afficherSprite(humain1);
-        afficherSprite(humain2);
+        afficherSprite(creature1);
 
         EndDrawing();
     }
 
     UnloadTexture(humain1.texture);
-    UnloadTexture(humain2.texture);
+    UnloadTexture(creature1.texture);
     UnloadTexture(arene);
     CloseWindow();
 

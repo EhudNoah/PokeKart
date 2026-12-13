@@ -7,10 +7,15 @@ typedef struct {
     Vector2 position;
     Vector2 positionInitiale;
     float Echelle;
+
+    int ImageActuelle;
+    int nombreImages;
+    float tempsAnimation;
+    float dureeImage;
 } Sprite;
 
 void afficherArene(Texture2D arene);
-Sprite chargerSprite(const char *chemin, float centreX);
+Sprite chargerSprite(const char *chemin, float centreX, int nombreImages);
 void afficherSprite(Sprite sprite);
 
 #endif
