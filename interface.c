@@ -13,8 +13,12 @@ void afficherArene(Texture2D arene) {
     DrawTexturePro(arene, source, destination, origin, 0.0f, WHITE);
 }
 
-Sprite chargerSprite(const char *chemin, float centreX) {
+Sprite chargerSprite(const char *chemin, float centreX,int nombreImages) {
     Sprite sprite = {0};
+
+    if (nombreImages <= 0) {
+        return sprite;
+    }
 
     sprite.texture = LoadTexture(chemin);
 
@@ -22,13 +26,24 @@ Sprite chargerSprite(const char *chemin, float centreX) {
         return sprite;
     }
 
+    sprite.ImageActuelle = 0;
+    sprite.nombreImages = nombreImages;
+    sprite.tempsAnimation = 0.0f;
+    sprite.dureeImage = 0.1f; // Durée d'affichage de chaque image en secondes
+
+    float largeurImage = (float)sprite.texture.width / nombreImages;
+
     float hauteurSprite = GetScreenHeight() * 0.38f;
 
-    sprite.Echelle = hauteurSprite / sprite.texture.height;
+    float hauteurImage = (float)sprite.texture.height;
+    if (nombreImages > 1 && sprite.texture.height == 225) {
+        hauteurImage = 192.0f;
+    }
 
-    sprite.position.x = centreX - (sprite.texture.width * sprite.Echelle) / 2.0f;
+    sprite.Echelle = hauteurSprite / hauteurImage;
+    sprite.position.x = centreX - (largeurImage * sprite.Echelle) / 2.0f;
 
-    sprite.position.y = GetScreenHeight() - (sprite.texture.height * sprite.Echelle);
+    sprite.position.y = GetScreenHeight() * 0.62f - hauteurSprite / 2.0f;
 
     sprite.positionInitiale = sprite.position;
 
@@ -41,5 +56,16 @@ void afficherSprite(Sprite sprite) {
         return;
     }
 
-    DrawTextureEx(sprite.texture, sprite.position, 0.0f, sprite.Echelle, WHITE);
+    float largeurImage = (float)sprite.texture.width / sprite.nombreImages;
+    float hauteurImage = (float)sprite.texture.height;
+
+    Rectangle source = { largeurImage * sprite.ImageActuelle, 0, largeurImage, hauteurImage };
+
+    Rectangle destination = { sprite.position.x, sprite.position.y, largeurImage * sprite.Echelle, hauteurImage * sprite.Echelle };
+
+    Vector2 origin = { 0, 0 };
+
+    DrawTexturePro(sprite.texture, source, destination, origin, 0.0f, WHITE);
+
+
 }

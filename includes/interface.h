@@ -17,5 +17,6 @@ typedef struct {
 void afficherArene(Texture2D arene);
 Sprite chargerSprite(const char *chemin, float centreX, int nombreImages);
 void afficherSprite(Sprite sprite);
+void animerSprite(Sprite *sprite, float deltaTime);
 
 #endif
