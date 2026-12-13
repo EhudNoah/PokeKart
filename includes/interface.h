@@ -11,4 +11,7 @@ typedef struct {
 
 void afficherArene(Texture2D arene);
 
+void chargerSprite(const char *chemin, float centreX);
+void afficherSprite(Sprite sprite);
+
 #endif
