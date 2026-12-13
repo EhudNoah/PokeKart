@@ -35,3 +35,11 @@ Sprite chargerSprite(const char *chemin, float centreX) {
     return sprite;
 
 }
+
+void afficherSprite(Sprite sprite) {
+    if (!IsTextureValid(sprite.texture)) {
+        return;
+    }
+
+    DrawTextureEx(sprite.texture, sprite.position, 0.0f, sprite.Echelle, WHITE);
+}

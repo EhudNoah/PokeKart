@@ -20,6 +20,9 @@ int main(void)
         return 1;
     }
 
+    Sprite humain1 = chargerSprite("assets/sprites/humain1.png",GetScreenWidth() * 0.25f);
+    Sprite humain2 = chargerSprite("assets/sprites/humain2.png",GetScreenWidth() * 0.75f);  
+
     while (!WindowShouldClose())
     {
         BeginDrawing();
@@ -28,9 +31,14 @@ int main(void)
 
         afficherArene(arene);
 
+        afficherSprite(humain1);
+        afficherSprite(humain2);
+
         EndDrawing();
     }
 
+    UnloadTexture(humain1.texture);
+    UnloadTexture(humain2.texture);
     UnloadTexture(arene);
     CloseWindow();
 
