@@ -9,4 +9,6 @@ typedef struct {
     float Echelle;
 } Sprite;
 
+void afficherArene(Texture2D arene);
+
 #endif
