@@ -1,4 +1,5 @@
 #include "interface.h"
+#include <stdbool.h>
 
 void afficherArene(Texture2D arene) {
     //représente la partie de l'image qu'on veut afficher (ici toute l'image) et aussi Rectangle est inclus dans raylib.h
@@ -70,11 +71,12 @@ void afficherSprite(Sprite sprite) {
 
 }
 
-void animerSprite(Sprite *sprite, float deltaTime) {
+bool animerSprite(Sprite *sprite, float deltaTime) {
     if (sprite -> nombreImages <= 1 || sprite -> dureeImage <= 0.0f) {
-        return;
+        return false;
     }
 
+    bool cycleTermine = false;
     sprite -> tempsAnimation += deltaTime;
 
     while (sprite -> tempsAnimation >= sprite -> dureeImage) {
@@ -83,8 +85,10 @@ void animerSprite(Sprite *sprite, float deltaTime) {
 
         if (sprite -> ImageActuelle >= sprite -> nombreImages) {
             sprite -> ImageActuelle = 0;
+            cycleTermine = true;
         }
     }
+    return cycleTermine;
 }
 
 void changerAnimation(Sprite *sprite, Texture2D texture, int nombreImages, float dureeImage) {
