@@ -21,7 +21,9 @@ int main(void)
     }
 
     Sprite humain1 = chargerSprite("assets/planches/aventurier/repos.png",GetScreenWidth() * 0.25f, 12);
-    Sprite creature1 = chargerSprite("assets/sprites/creatures/01_dos.png",GetScreenWidth() * 0.75f, 1);  
+    Sprite creature1 = chargerSprite("assets/sprites/creatures/01_dos.png",GetScreenWidth() * 0.75f, 1); 
+    Texture2D course = LoadTexture("assets/planches/aventurier/course.png"); 
+    Texture2D repos = humain1.texture; 
 
     EtatCombat etatCombat = CHOIX_CARTE;
 
@@ -34,10 +36,14 @@ int main(void)
 
         if (etatCombat == CHOIX_CARTE && IsKeyPressed(KEY_SPACE)) {
             etatCombat = AVANCEMENT;
+            changerAnimation(&humain1, course, 10, 0.1f); 
+        } else if (etatCombat == AVANCEMENT && IsKeyPressed(KEY_SPACE)) {
+            etatCombat = CHOIX_CARTE;
+            changerAnimation(&humain1, repos, 12, 0.1f); 
         }
-
-
-        animerSprite(&humain1, deltaTime);
+        else {
+            animerSprite(&humain1, deltaTime);
+        }
         animerSprite(&creature1, deltaTime);
 
 
@@ -61,7 +67,8 @@ int main(void)
         EndDrawing();
     }
 
-    UnloadTexture(humain1.texture);
+    UnloadTexture(repos);
+    UnloadTexture(course);
     UnloadTexture(creature1.texture);
     UnloadTexture(arene);
     CloseWindow();

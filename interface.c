@@ -86,3 +86,15 @@ void animerSprite(Sprite *sprite, float deltaTime) {
         }
     }
 }
+
+void changerAnimation(Sprite *sprite, Texture2D texture, int nombreImages, float dureeImage) {
+    if (!IsTextureValid(texture) || nombreImages <= 0 || dureeImage <= 0.0f) {
+        return;
+    }
+    sprite->texture = texture;
+    sprite->nombreImages = nombreImages;
+    sprite->dureeImage = dureeImage;
+    sprite->ImageActuelle = 0;
+    sprite->tempsAnimation = 0.0f;
+
+}
