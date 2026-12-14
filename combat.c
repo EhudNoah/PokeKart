@@ -33,19 +33,26 @@ void mettreAJourCombat(Combat *combat, float deltaTime) {
         if (combat->attaquant.position.x >= combat->xArret) {
             combat->attaquant.position.x = combat->xArret;
             combat->etat = ATTAQUE;
+            combat->degatsAppliques = false;
             changerAnimation(&combat->attaquant, combat->attaque, 8, 0.1f);
         }
     }
     else if (combat->etat == ATTAQUE) {
         int image = combat->attaquant.ImageActuelle;
-
         if (image == 4 || image == 5) {
-            combat -> cible.position.x =  combat->cible.positionInitiale.x + 5.0f;
-            combat -> cible.couleur = RED;
-        }
-        else {
-            combat -> cible.position.x =  combat->cible.positionInitiale.x;
-            combat -> cible.couleur = WHITE;
+            if (!combat->degatsAppliques) {
+
+            attaquer(combat->pokemonAttaquant, combat->pokemonCible);
+
+            combat->degatsAppliques = true;
+            }
+        combat->cible.position.x = combat->cible.positionInitiale.x + 5.0f;
+        combat->cible.couleur = RED;
+
+        } else {
+
+        combat->cible.position.x = combat->cible.positionInitiale.x;
+        combat->cible.couleur = WHITE;
         }
 
         if (cycleTermine) {
