@@ -7,6 +7,8 @@ typedef struct {
     Vector2 position;
     Vector2 positionInitiale;
     float Echelle;
+    Color couleur; 
+    bool versGauche;
 
     int ImageActuelle;
     int nombreImages;

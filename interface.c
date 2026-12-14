@@ -22,6 +22,8 @@ Sprite chargerSprite(const char *chemin, float centreX,int nombreImages) {
     }
 
     sprite.texture = LoadTexture(chemin);
+    sprite.couleur = WHITE; 
+    sprite.versGauche = false;
 
     if (!IsTextureValid(sprite.texture)) {
         return sprite;
@@ -61,12 +63,15 @@ void afficherSprite(Sprite sprite) {
     float hauteurImage = (float)sprite.texture.height;
 
     Rectangle source = { largeurImage * sprite.ImageActuelle, 0, largeurImage, hauteurImage };
+    if (sprite.versGauche) {
+        source.width = -largeurImage; // Inverser la largeur pour retourner l'image horizontalement
+    }
 
     Rectangle destination = { sprite.position.x, sprite.position.y, largeurImage * sprite.Echelle, hauteurImage * sprite.Echelle };
 
     Vector2 origin = { 0, 0 };
 
-    DrawTexturePro(sprite.texture, source, destination, origin, 0.0f, WHITE);
+    DrawTexturePro(sprite.texture, source, destination, origin, 0.0f, sprite.couleur);
 
 
 }

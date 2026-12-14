@@ -48,7 +48,7 @@ int main(void)
         }
         else if (combat.etat == ATTAQUE) {
             DrawText("Attaque", 20, 15, 20, WHITE);
-        } else if (combat.etat == REACTION) {
+        } else if (combat.etat == RETOUR) {
             DrawText("Attaque terminée [ESPACE]", 20, 15, 20, WHITE);
         }
         EndDrawing();
