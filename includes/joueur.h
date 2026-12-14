@@ -4,6 +4,8 @@
 #include <stdbool.h>
 #include "pokemon.h"
 
+
+
 #define TAILLE_EQUIPE 3
 
 typedef struct {

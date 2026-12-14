@@ -27,7 +27,10 @@ int main(void)
     Texture2D attaque = LoadTexture("assets/planches/aventurier/attaque.png");
     Texture2D repos = humain1.texture; 
 
-    Combat combat = initialiserCombat(humain1, creature1, course, attaque);
+    Pokemon aventurier = creerPokemon("Aventurier",100,20,EAU);
+    Pokemon crabe = creerPokemon("Crabe",100,10,EAU);
+
+    Combat combat = initialiserCombat(humain1,creature1,course,attaque,&aventurier,&crabe);
 
 
     while (!WindowShouldClose())
@@ -51,6 +54,7 @@ int main(void)
         } else if (combat.etat == RETOUR) {
             DrawText("Attaque terminée [ESPACE]", 20, 15, 20, WHITE);
         }
+        DrawText(TextFormat("PV du crabe: %d / %d", crabe.pv, crabe.pvMax),900,20,25,WHITE);
         EndDrawing();
     }
 

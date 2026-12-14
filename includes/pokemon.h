@@ -3,12 +3,15 @@
 
 #include <stdbool.h>
 
-// Les types des cartes
+// Les types des pokémon
 typedef enum {
     FEU,
     EAU,
     PLANTE
 } Type;
+
+#define NB_TYPES 3 
+
 
 // Structure Pokemon
 typedef struct {
@@ -23,6 +26,8 @@ typedef struct {
 Pokemon creerPokemon(const char *nom, int pvMax, int attaque, Type type);
 
 int calculerDegats(Pokemon attaquant, Pokemon cible);
+
+float multiplicateurType(Type attaquant, Type cible);
 
 bool attaquer(Pokemon *attaquant, Pokemon *cible);
 
