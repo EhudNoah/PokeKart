@@ -1,7 +1,7 @@
 #include "combat.h"
 
 
-Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D course, Texture2D attaque) {
+Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D course, Texture2D attaque, Pokemon *pokemonAttaquant, Pokemon *pokemonCible ) {
     Combat combat = {0};
 
     combat.etat = CHOIX_CARTE;
@@ -14,6 +14,8 @@ Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D course, Textu
     const float largeurjusquauBord = 277.0f * attaquant.Echelle;
     const float ecart = -40.0f;
     combat.xArret = cible.position.x - largeurjusquauBord - ecart;
+    combat.pokemonAttaquant = pokemonAttaquant;
+    combat.pokemonCible = pokemonCible;
     return combat;
 }
 

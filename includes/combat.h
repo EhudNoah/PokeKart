@@ -1,6 +1,7 @@
 #ifndef COMBAT_H
 #define COMBAT_H
 #include "interface.h"
+#include "pokemon.h"
 
 
 typedef struct {
@@ -13,9 +14,13 @@ typedef struct {
 
     float vitesse;
     float xArret;
+
+    Pokemon *pokemonAttaquant;
+    Pokemon *pokemonCible;
+    bool degatsAppliques;
 } Combat;
 
-Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D course, Texture2D attaque);
+Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D course, Texture2D attaque, Pokemon *pokemonAttaquant, Pokemon *pokemonCible);
 void mettreAJourCombat(Combat *combat, float deltaTime);
 
 #endif
