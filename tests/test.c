@@ -26,6 +26,10 @@ int main(void)
     Texture2D repos = humain1.texture; 
 
     EtatCombat etatCombat = CHOIX_CARTE;
+    const float vitesse = GetScreenWidth() * 0.25f;
+    const float largeurjusquauBord = 277.0f * humain1.Echelle;
+    const float ecart = 16.0f;
+    float xArret = GetScreenWidth() * 0.75f - largeurjusquauBord - ecart;
 
 
 
@@ -37,12 +41,18 @@ int main(void)
         if (etatCombat == CHOIX_CARTE && IsKeyPressed(KEY_SPACE)) {
             etatCombat = AVANCEMENT;
             changerAnimation(&humain1, course, 10, 0.1f); 
-        } else if (etatCombat == AVANCEMENT && IsKeyPressed(KEY_SPACE)) {
-            etatCombat = CHOIX_CARTE;
-            changerAnimation(&humain1, repos, 12, 0.1f); 
+        } else if (etatCombat == AVANCEMENT) {
+            humain1.position.x += vitesse * deltaTime;
+            if (humain1.position.x >= xArret) {
+                humain1.position.x = xArret;
+                etatCombat = ATTAQUE;
+                changerAnimation(&humain1, repos, 12, 0.1f); 
+            }
         }
-        else {
-            animerSprite(&humain1, deltaTime);
+        else if (etatCombat == ATTAQUE && IsKeyPressed(KEY_SPACE)) {
+            humain1.position = humain1.positionInitiale;
+            etatCombat = CHOIX_CARTE;
+            changerAnimation(&humain1, repos, 12, 0.1f);
         }
         animerSprite(&creature1, deltaTime);
 
