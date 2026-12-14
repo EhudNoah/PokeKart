@@ -29,7 +29,7 @@ int main(void)
     const float vitesse = GetScreenWidth() * 0.25f;
     const float largeurjusquauBord = 277.0f * humain1.Echelle;
     const float ecart = 16.0f;
-    float xArret = GetScreenWidth() * 0.75f - largeurjusquauBord - ecart;
+    float xArret = creature1.position.x - largeurjusquauBord - ecart;
 
 
 
@@ -37,6 +37,10 @@ int main(void)
     {
 
         float deltaTime = GetFrameTime();
+        animerSprite(&creature1, deltaTime);
+        bool cycleTermine = animerSprite(&humain1, deltaTime);
+
+        
 
         if (etatCombat == CHOIX_CARTE && IsKeyPressed(KEY_SPACE)) {
             etatCombat = AVANCEMENT;
@@ -54,7 +58,7 @@ int main(void)
             etatCombat = CHOIX_CARTE;
             changerAnimation(&humain1, repos, 12, 0.1f);
         }
-        animerSprite(&creature1, deltaTime);
+        
 
 
         BeginDrawing();

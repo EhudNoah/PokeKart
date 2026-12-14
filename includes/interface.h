@@ -25,7 +25,7 @@ typedef enum {
 void afficherArene(Texture2D arene);
 Sprite chargerSprite(const char *chemin, float centreX, int nombreImages);
 void afficherSprite(Sprite sprite);
-void animerSprite(Sprite *sprite, float deltaTime);
+bool animerSprite(Sprite *sprite, float deltaTime);
 void changerAnimation(Sprite *sprite, Texture2D texture, int nombreImages, float dureeImage);
 
 #endif
