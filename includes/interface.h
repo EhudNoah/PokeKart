@@ -14,6 +14,14 @@ typedef struct {
     float dureeImage;
 } Sprite;
 
+typedef enum {
+    CHOIX_CARTE,
+    AVANCEMENT,
+    ATTAQUE,
+    REACTION,
+    RETOUR,
+} EtatCombat;
+
 void afficherArene(Texture2D arene);
 Sprite chargerSprite(const char *chemin, float centreX, int nombreImages);
 void afficherSprite(Sprite sprite);
