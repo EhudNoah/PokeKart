@@ -7,6 +7,7 @@ Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D course, Textu
     combat.etat = CHOIX_CARTE;
     combat.attaquant = attaquant;
     combat.cible = cible;
+    combat.repos = attaquant.texture;
     combat.course = course;
     combat.attaque = attaque;
     combat.vitesse = GetScreenWidth() * 0.25f;
@@ -30,7 +31,7 @@ void mettreAJourCombat(Combat *combat, float deltaTime) {
         if (combat->attaquant.position.x >= combat->xArret) {
             combat->attaquant.position.x = combat->xArret;
             combat->etat = ATTAQUE;
-            changerAnimation(&combat->attaquant, combat->attaque, 10, 0.1f);
+            changerAnimation(&combat->attaquant, combat->attaque, 8, 0.1f);
         }
     }
     else if (combat->etat == ATTAQUE && cycleTermine) {
