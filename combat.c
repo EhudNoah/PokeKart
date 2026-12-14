@@ -1,13 +1,12 @@
 #include "combat.h"
 
 
-Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D repos, Texture2D course, Texture2D attaque) {
+Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D course, Texture2D attaque) {
     Combat combat = {0};
 
     combat.etat = CHOIX_CARTE;
     combat.attaquant = attaquant;
     combat.cible = cible;
-    combat.repos = repos;
     combat.course = course;
     combat.attaque = attaque;
     combat.vitesse = GetScreenWidth() * 0.25f;
@@ -18,6 +17,30 @@ Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D repos, Textur
 }
 
 void mettreAJourCombat(Combat *combat, float deltaTime) {
-    // Mettre à jour l'état du combat en fonction de l'état actuel et du temps écoulé
+    bool cycleTermine = animerSprite(&combat->attaquant, deltaTime);
+    animerSprite(&combat->cible, deltaTime);
+
+    if (combat->etat == CHOIX_CARTE && IsKeyPressed(KEY_SPACE)) {
+        combat -> etat = AVANCEMENT;
+        changerAnimation(&combat->attaquant, combat->course, 10, 0.1f);
+    }
+
+    else if (combat->etat == AVANCEMENT) {
+        combat->attaquant.position.x += combat->vitesse * deltaTime;
+        if (combat->attaquant.position.x >= combat->xArret) {
+            combat->attaquant.position.x = combat->xArret;
+            combat->etat = ATTAQUE;
+            changerAnimation(&combat->attaquant, combat->attaque, 10, 0.1f);
+        }
+    }
+    else if (combat->etat == ATTAQUE && cycleTermine) {
+        changerAnimation(&combat->attaquant, combat->repos, 12, 0.1f);
+        combat->etat = REACTION;
+    }
+    else if (combat->etat == REACTION && IsKeyPressed(KEY_SPACE)) {
+        combat->attaquant.position.x = combat->attaquant.positionInitiale.x;
+        combat->etat = CHOIX_CARTE;
+        changerAnimation(&combat->attaquant, combat->repos, 12, 0.1f);
+    }
 
 }
