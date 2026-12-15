@@ -25,7 +25,12 @@ int main(void)
     Sprite creature1 = chargerSprite("assets/sprites/creatures/01_dos.png",GetScreenWidth() * 0.75f, 1); 
     Texture2D course = LoadTexture("assets/planches/aventurier/course.png"); 
     Texture2D attaque = LoadTexture("assets/planches/aventurier/attaque.png");
-    Texture2D repos = humain1.texture; 
+    Texture2D repos = humain1.texture;
+    Texture2D effet = LoadTexture("assets/effets/pound.png"); 
+    if (!IsTextureValid(effet)) {
+        printf("Non valide");
+    }
+
 
     Pokemon aventurier = creerPokemon("Aventurier",100,20,EAU);
     Pokemon crabe = creerPokemon("Crabe",100,10,EAU);
@@ -43,6 +48,7 @@ int main(void)
         afficherArene(arene);
         afficherSprite(combat.attaquant);
         afficherSprite(combat.cible);
+        afficherEffetImpact(&combat,effet);
         DrawRectangle(10, 10, 500, 30, Fade(BLACK, 0.5f));
         if (combat.etat == CHOIX_CARTE) {
             DrawText("Choisissez une carte [ESPACE]", 20, 15, 20, WHITE);
@@ -54,13 +60,16 @@ int main(void)
         } else if (combat.etat == RETOUR) {
             DrawText("Attaque terminée [ESPACE]", 20, 15, 20, WHITE);
         }
-        DrawText(TextFormat("PV du crabe: %d / %d", crabe.pv, crabe.pvMax),900,20,25,WHITE);
+        DrawText(TextFormat("PV du crabe: %d / %d", crabe.pv, crabe.pvMax),900,20,25,BLACK);
         EndDrawing();
     }
 
     UnloadTexture(repos);
     UnloadTexture(course);
     UnloadTexture(attaque);
+    if (IsTextureValid(effet)) {
+        UnloadTexture(effet);
+    }
     UnloadTexture(creature1.texture);
     UnloadTexture(arene);
     CloseWindow();

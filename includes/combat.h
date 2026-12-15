@@ -22,5 +22,6 @@ typedef struct {
 
 Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D course, Texture2D attaque, Pokemon *pokemonAttaquant, Pokemon *pokemonCible);
 void mettreAJourCombat(Combat *combat, float deltaTime);
+void afficherEffetImpact(const Combat *combat,Texture2D texture);
 
 #endif

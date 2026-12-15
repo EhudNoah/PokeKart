@@ -2,7 +2,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -Iincludes
 LDLIBS = -lraylib -lopengl32 -lgdi32 -lwinmm
 
-SOURCES = config.c interface.c pokemon.c joueur.c partie.c
+SOURCES = config.c interface.c pokemon.c combat.c joueur.c partie.c
 
 .PHONY: all test run run-test clean
 

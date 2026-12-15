@@ -1,5 +1,57 @@
 #include "combat.h"
+#include <stdbool.h>
+#define DEBUT_IMPACT 4
+#define NB_IMAGES_IMPACT 2
 
+
+static bool impactEnCours(const Combat *combat) {
+    int image = combat->attaquant.ImageActuelle;
+    return combat->etat == ATTAQUE && image >= DEBUT_IMPACT && image < DEBUT_IMPACT + NB_IMAGES_IMPACT;
+
+}
+
+void afficherEffetImpact(const Combat *combat, Texture2D texture) {
+    if (!impactEnCours(combat) ||!IsTextureValid(texture)) {
+        return;
+    }
+
+    const Sprite *attaquant = &combat->attaquant;
+
+    if (texture.height <= 0 ||
+        texture.width <= 0 ||
+        texture.width % texture.height != 0 || 
+        attaquant->dureeImage <= 0
+    ) {
+        return;
+    }
+
+    Sprite effet = {0};
+
+    effet.texture = texture;
+    effet.couleur = WHITE;
+    effet.nombreImages = texture.width / texture.height;
+
+    int ImageLocale = attaquant->ImageActuelle - DEBUT_IMPACT;
+    float fractionImage = attaquant -> tempsAnimation / attaquant -> dureeImage;
+    float progression = (ImageLocale+fractionImage) / NB_IMAGES_IMPACT;
+
+    effet.ImageActuelle = (int)(progression * effet.nombreImages);
+
+    if (effet.ImageActuelle >= effet.nombreImages) {
+        effet.ImageActuelle = effet.nombreImages - 1;
+    }
+
+    float taille = 192.0f * attaquant->Echelle;
+    effet.Echelle = taille / texture.height;
+
+    float centreX = attaquant->position.x + 260.0f * attaquant->Echelle;
+    float centreY= attaquant->position.y + 175.0f * attaquant->Echelle;
+
+    effet.position.x = centreX - taille / 2.0f;
+    effet.position.y = centreY - taille / 2.0f;
+
+    afficherSprite(effet);
+}
 
 Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D course, Texture2D attaque, Pokemon *pokemonAttaquant, Pokemon *pokemonCible ) {
     Combat combat = {0};
@@ -38,8 +90,7 @@ void mettreAJourCombat(Combat *combat, float deltaTime) {
         }
     }
     else if (combat->etat == ATTAQUE) {
-        int image = combat->attaquant.ImageActuelle;
-        if (image == 4 || image == 5) {
+        if (impactEnCours(combat)) {
             if (!combat->degatsAppliques) {
 
             attaquer(combat->pokemonAttaquant, combat->pokemonCible);
