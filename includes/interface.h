@@ -1,6 +1,7 @@
 #ifndef INTERFACE_H
 #define INTERFACE_H
 #include "raylib.h"
+#include "pokemon.h"
 
 typedef struct {
     Texture2D texture;
@@ -29,5 +30,6 @@ Sprite chargerSprite(const char *chemin, float centreX, int nombreImages);
 void afficherSprite(Sprite sprite);
 bool animerSprite(Sprite *sprite, float deltaTime);
 void changerAnimation(Sprite *sprite, Texture2D texture, int nombreImages, float dureeImage);
+void afficherBarreVie(const Pokemon *pokemon, int x, int y);
 
 #endif

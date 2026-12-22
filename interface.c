@@ -107,3 +107,17 @@ void changerAnimation(Sprite *sprite, Texture2D texture, int nombreImages, float
     sprite->tempsAnimation = 0.0f;
 
 }
+
+void afficherBarreVie(const Pokemon *pokemon, int x, int y) {
+    int largeur = 300;
+    int hauteur = 25;
+    if (pokemon->pvMax <= 0) {
+        return;
+    }
+
+    float proportion = (float)pokemon->pv / pokemon->pvMax;
+    int largeurActuelle = largeur * proportion;
+    DrawRectangle(x,y,largeur,hauteur,DARKGRAY);
+    DrawRectangle(x,y,largeurActuelle,hauteur,RED);
+    DrawRectangleLines(x,y,largeur,hauteur,BLACK);
+}

@@ -61,7 +61,7 @@ int main(void)
         } else if (combat.etat == RETOUR) {
             DrawText("Attaque terminée [ESPACE]", 20, 15, 20, WHITE);
         }
-        DrawText(TextFormat("PV du crabe: %d / %d", crabe.pv, crabe.pvMax),900,20,25,BLACK);
+        afficherBarreVie(&crabe,GetScreenWidth() - 320, 20);
         EndDrawing();
     }
 
