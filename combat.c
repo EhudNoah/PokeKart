@@ -53,18 +53,20 @@ void afficherEffetImpact(const Combat *combat, Texture2D texture) {
     afficherSprite(effet);
 }
 
-Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D course, Texture2D attaque, Pokemon *pokemonAttaquant, Pokemon *pokemonCible ) {
+Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D course, Texture2D attaque,Texture2D degats, Pokemon *pokemonAttaquant, Pokemon *pokemonCible ) {
     Combat combat = {0};
 
     combat.etat = CHOIX_CARTE;
     combat.attaquant = attaquant;
     combat.cible = cible;
     combat.repos = attaquant.texture;
+    combat.reposCible = cible.texture;
     combat.course = course;
     combat.attaque = attaque;
+    combat.degats = degats;
     combat.vitesse = GetScreenWidth() * 0.25f;
     const float largeurjusquauBord = 277.0f * attaquant.Echelle;
-    const float ecart = -40.0f;
+    const float ecart = -150.0f;
     combat.xArret = cible.position.x - largeurjusquauBord - ecart;
     combat.pokemonAttaquant = pokemonAttaquant;
     combat.pokemonCible = pokemonCible;
@@ -73,7 +75,11 @@ Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D course, Textu
 
 void mettreAJourCombat(Combat *combat, float deltaTime) {
     bool cycleTermine = animerSprite(&combat->attaquant, deltaTime);
-    animerSprite(&combat->cible, deltaTime);
+    bool cycleCibleTermine = animerSprite(&combat->cible, deltaTime);
+
+    if (cycleCibleTermine && combat->cible.texture.id == combat->degats.id) {
+        changerAnimation(&combat->cible, combat->reposCible, 12, 0.1f);
+    }
 
     if (combat->etat == CHOIX_CARTE && IsKeyPressed(KEY_SPACE)) {
         combat -> etat = AVANCEMENT;
@@ -92,9 +98,8 @@ void mettreAJourCombat(Combat *combat, float deltaTime) {
     else if (combat->etat == ATTAQUE) {
         if (impactEnCours(combat)) {
             if (!combat->degatsAppliques) {
-
             attaquer(combat->pokemonAttaquant, combat->pokemonCible);
-
+            changerAnimation(&combat->cible,combat->degats,6,0.1f);
             combat->degatsAppliques = true;
             }
         combat->cible.position.x = combat->cible.positionInitiale.x + 5.0f;

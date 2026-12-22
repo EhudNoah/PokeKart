@@ -9,8 +9,10 @@ typedef struct {
     Sprite attaquant;
     Sprite cible;
     Texture2D repos;
+    Texture2D reposCible;
     Texture2D course;
     Texture2D attaque;
+    Texture2D degats;
 
     float vitesse;
     float xArret;
@@ -20,7 +22,7 @@ typedef struct {
     bool degatsAppliques;
 } Combat;
 
-Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D course, Texture2D attaque, Pokemon *pokemonAttaquant, Pokemon *pokemonCible);
+Combat initialiserCombat(Sprite attaquant, Sprite cible, Texture2D course, Texture2D attaque,Texture2D degats, Pokemon *pokemonAttaquant, Pokemon *pokemonCible);
 void mettreAJourCombat(Combat *combat, float deltaTime);
 void afficherEffetImpact(const Combat *combat,Texture2D texture);
 

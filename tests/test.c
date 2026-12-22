@@ -22,11 +22,12 @@ int main(void)
     }
 
     Sprite humain1 = chargerSprite("assets/planches/aventurier/repos.png",GetScreenWidth() * 0.25f, 12);
-    Sprite creature1 = chargerSprite("assets/sprites/creatures/01_dos.png",GetScreenWidth() * 0.75f, 1); 
+    Sprite creature1 = chargerSprite("assets/planches/slime/repos.png",GetScreenWidth() * 0.75f, 12); 
     Texture2D course = LoadTexture("assets/planches/aventurier/course.png"); 
     Texture2D attaque = LoadTexture("assets/planches/aventurier/attaque.png");
     Texture2D repos = humain1.texture;
-    Texture2D effet = LoadTexture("assets/effets/pound.png"); 
+    Texture2D effet = LoadTexture("assets/effets/plosions.png"); 
+    Texture2D degats = LoadTexture("assets/planches/slime/degats.png");
     if (!IsTextureValid(effet)) {
         printf("Non valide");
     }
@@ -35,7 +36,7 @@ int main(void)
     Pokemon aventurier = creerPokemon("Aventurier",100,20,EAU);
     Pokemon crabe = creerPokemon("Crabe",100,10,EAU);
 
-    Combat combat = initialiserCombat(humain1,creature1,course,attaque,&aventurier,&crabe);
+    Combat combat = initialiserCombat(humain1,creature1,course,attaque,degats,&aventurier,&crabe);
 
 
     while (!WindowShouldClose())
@@ -67,6 +68,7 @@ int main(void)
     UnloadTexture(repos);
     UnloadTexture(course);
     UnloadTexture(attaque);
+    UnloadTexture(degats);
     if (IsTextureValid(effet)) {
         UnloadTexture(effet);
     }
