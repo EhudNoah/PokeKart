@@ -34,7 +34,7 @@ int main(void)
 
 
     Pokemon aventurier = creerPokemon("Aventurier",100,20,EAU);
-    Pokemon crabe = creerPokemon("Crabe",100,10,EAU);
+    Pokemon crabe = creerPokemon("Slime",100,10,EAU);
 
     Combat combat = initialiserCombat(humain1,creature1,course,attaque,degats,&aventurier,&crabe);
 
@@ -50,18 +50,11 @@ int main(void)
         afficherSprite(combat.attaquant);
         afficherSprite(combat.cible);
         afficherEffetImpact(&combat,effet);
-        DrawRectangle(10, 10, 500, 30, Fade(BLACK, 0.5f));
+        afficherBarreVie(&aventurier,20,20);
+        afficherBarreVie(&crabe,GetScreenWidth()-320,20);
         if (combat.etat == CHOIX_CARTE) {
-            DrawText("Choisissez une carte [ESPACE]", 20, 15, 20, WHITE);
-        } else if (combat.etat == AVANCEMENT) {
-            DrawText("Avancement", 20, 15, 20, WHITE);
+            DrawText("Attaquer [ESPACE]", 20, GetScreenHeight() - 40, 20, WHITE);
         }
-        else if (combat.etat == ATTAQUE) {
-            DrawText("Attaque", 20, 15, 20, WHITE);
-        } else if (combat.etat == RETOUR) {
-            DrawText("Attaque terminée [ESPACE]", 20, 15, 20, WHITE);
-        }
-        afficherBarreVie(&crabe,GetScreenWidth() - 320, 20);
         EndDrawing();
     }
 

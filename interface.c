@@ -114,10 +114,22 @@ void afficherBarreVie(const Pokemon *pokemon, int x, int y) {
     if (pokemon->pvMax <= 0) {
         return;
     }
-
     float proportion = (float)pokemon->pv / pokemon->pvMax;
     int largeurActuelle = largeur * proportion;
-    DrawRectangle(x,y,largeur,hauteur,DARKGRAY);
-    DrawRectangle(x,y,largeurActuelle,hauteur,RED);
-    DrawRectangleLines(x,y,largeur,hauteur,BLACK);
+
+    Color couleur = GREEN;
+    if (proportion <= 0.25f) {
+        couleur = RED;
+    }
+    else if (proportion <= 0.50f) {
+        couleur = YELLOW;
+    }
+    DrawRectangle(x-10,y-10, largeur + 20, 70, Fade(BLACK,0.7f));
+    DrawText(pokemon->nom,x,y,20,WHITE);
+    char *textePV = TextFormat("%d / %d PV", pokemon->pv, pokemon->pvMax);
+    DrawText(textePV,x+largeur - MeasureText(textePV,20),y,20,WHITE);
+
+    DrawRectangle(x,y + 25,largeur,hauteur,DARKGRAY);
+    DrawRectangle(x,y + 25,largeurActuelle,hauteur,GREEN);
+    DrawRectangleLines(x,y + 25,largeur,hauteur,BLACK);
 }
